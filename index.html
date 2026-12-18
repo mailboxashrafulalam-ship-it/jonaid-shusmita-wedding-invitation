@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonaid & Shusmita — Wedding Invitation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Great Vibes, Poppins, Amiri (for Bismillah calligraphy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            800: '#064e3b',
+                            900: '#043927',
+                            950: '#022318',
+                        },
+                        gold: {
+                            200: '#f5e1a4',
+                            300: '#ebd080',
+                            400: '#d4af37',
+                            500: '#c5a028',
+                            600: '#aa861d',
+                        },
+                        ivory: {
+                            50: '#fefdf9',
+                            100: '#fbf8f1',
+                            200: '#f5efe0',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fbf8f1;
+            color: #064e3b;
+            overflow-x: hidden;
+        }
+
+        /* Lock scroll while cover is active */
+        body.cover-active {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Subtle Damask / Geometric Gold Pattern Background */
+        .bg-emerald-pattern {
+            background-color: #043927;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .bg-ivory-pattern {
+            background-color: #fbf8f1;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Metallic Gold Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f5e1a4 0%, #d4af37 45%, #aa861d 70%, #f5e1a4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Gold Shimmer Button Animation */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f5e1a4 50%, #c5a028 100%);
+            background-size: 200% auto;
+            color: #022318;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Cover Page Transition */
+        #invitation-cover {
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.1s;
+        }
+
+        #invitation-cover.cover-hidden {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 225, 164, 0.85) 0%, rgba(212, 175, 55, 0) 70%);
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Pulse for Open Button */
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+            50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+        }
+        .pulse-ring {
+            animation: gentlePulse 2.4s infinite;
+        }
+
+        /* Music Wave Bars Animation */
+        .music-wave {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 2.5px;
+            height: 16px;
+        }
+        .music-wave span {
+            width: 3px;
+            background-color: #d4af37;
+            border-radius: 99px;
+            animation: waveBounce 1.1s ease-in-out infinite;
+        }
+        .music-wave span:nth-child(1) { height: 6px; animation-delay: 0s; }
+        .music-wave span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+        .music-wave span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+        .music-wave span:nth-child(4) { height: 12px; animation-delay: 0.1s; }
+
+        .music-wave.paused span {
+            animation: none;
+            height: 4px !important;
+        }
+
+        @keyframes waveBounce {
+            0%, 100% { transform: scaleY(0.45); }
+            50% { transform: scaleY(1.1); }
+        }
+
+        /* Slow Spin for Floating Music Disc Ring */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: spinSlow 8s linear infinite;
+        }
+        .spin-paused {
+            animation-play-state: paused;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ornamental Border Frame */
+        .ornament-frame {
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+        .ornament-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+    </style>
+</head>
+<body class="cover-active font-sans antialiased selection:bg-gold-300 selection:text-emerald-950">
+
+    <!-- ================================================================
+         BACKGROUND MP3 AUDIO PLAYER
+         To use your own MP3 file:
+         1. Place your MP3 file in the same folder as this HTML file (e.g., "wedding-music.mp3")
+            and change src="wedding-music.mp3"
+         2. OR replace the URL below with a direct link to your MP3 file.
+         ================================================================ -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="romantic-wedding-instrumental.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- ================================================================
+         1. FULL-SCREEN "OPEN INVITATION" COVER PAGE
+         ================================================================ -->
+    <div id="invitation-cover" class="fixed inset-0 z-50 bg-emerald-pattern flex flex-col items-center justify-center px-6 py-10 text-center overflow-hidden">
+        
+        <!-- Floating Golden Particles Container -->
+        <div id="cover-particles" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- Ornamental Corner SVGs -->
+        <div class="absolute top-5 left-5 w-16 h-16 sm:w-24 sm:h-24 border-t-2 border-l-2 border-gold-400/60 rounded-tl-xl pointer-events-none"></div>
+        <div class="absolute top-5 right-5 w-16 h-16 sm:w-24 sm:h-24 border-t-2 border-r-2 border-gold-400/60 rounded-tr-xl pointer-events-none"></div>
+        <div class="absolute bottom-5 left-5 w-16 h-16 sm:w-24 sm:h-24 border-b-2 border-l-2 border-gold-400/60 rounded-bl-xl pointer-events-none"></div>
+        <div class="absolute bottom-5 right-5 w-16 h-16 sm:w-24 sm:h-24 border-b-2 border-r-2 border-gold-400/60 rounded-br-xl pointer-events-none"></div>
+
+        <!-- Cover Content Card -->
+        <div class="relative z-10 max-w-lg w-full flex flex-col items-center">
+            <!-- Arabic Bismillah -->
+            <p class="font-arabic text-gold-300 text-2xl sm:text-3xl mb-3 tracking-wide drop-shadow">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+            </p>
+            
+            <p class="text-gold-200/80 uppercase tracking-[0.28em] text-[11px] sm:text-xs mb-6 font-medium">
+                The Wedding Invitation
+            </p>
+
+            <!-- Elegant Monogram Crest -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-gold-400/70 flex items-center justify-center mb-6 bg-emerald-950/60 backdrop-blur-sm shadow-lg">
+                <span class="font-script text-3xl sm:text-4xl text-gold-gradient pt-1">J & S</span>
+            </div>
+
+            <!-- Couple Names -->
+            <h1 class="font-script text-5xl sm:text-7xl text-gold-gradient leading-tight drop-shadow-md mb-2">
+                Jonaid & Shusmita
+            </h1>
+
+            <!-- Decorative Divider -->
+            <div class="flex items-center justify-center gap-3 w-48 my-4">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-400"></div>
+                <i class="fa-solid fa-diamond text-gold-400 text-[8px]"></i>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-400"></div>
+            </div>
+
+            <!-- Date & Location Preview -->
+            <p class="font-serif text-ivory-100 text-lg sm:text-xl tracking-wider mb-1">
+                27 December 2026
+            </p>
+            <p class="text-gold-200/75 text-xs sm:text-sm tracking-widest uppercase mb-10">
+                Dhaka, Bangladesh
+            </p>
+
+            <!-- Animated "Open Invitation" Button -->
+            <button id="openInvitationBtn" type="button" class="btn-gold pulse-ring rounded-full px-8 sm:px-10 py-3.5 sm:py-4 font-medium text-sm sm:text-base tracking-widest uppercase flex items-center gap-3 cursor-pointer active:scale-95">
+                <i class="fa-regular fa-envelope-open text-lg"></i>
+                <span>Open Invitation</span>
+            </button>
+
+            <p class="text-ivory-200/50 text-[11px] mt-5 flex items-center gap-1.5">
+                <i class="fa-solid fa-music text-gold-400/70"></i>
+                <span>Tap to open with music</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         2. FLOATING MUSIC PLAY/PAUSE BUTTON (Bottom-Right Corner)
+         ================================================================ -->
+    <button id="musicToggleBtn" type="button" aria-label="Toggle Background Music" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-emerald-950/90 backdrop-blur-md border border-gold-400/60 text-gold-200 px-3.5 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-700 hover:border-gold-300 cursor-pointer active:scale-95">
+        <div id="musicWave" class="music-wave paused">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div id="musicIconWrap" class="w-8 h-8 rounded-full border border-gold-400/50 flex items-center justify-center bg-emerald-900/80 spin-slow spin-paused">
+            <i id="musicIcon" class="fa-solid fa-music text-xs text-gold-300"></i>
+        </div>
+    </button>
+
+    <!-- ================================================================
+         3. MAIN INVITATION PAGE
+         ================================================================ -->
+    <main id="main-invitation" class="relative">
+
+        <!-- HERO SECTION -->
+        <section class="relative bg-emerald-pattern text-ivory-50 min-h-[88vh] flex flex-col items-center justify-center px-5 py-20 text-center overflow-hidden">
+            <!-- Subtle Background Floating Glows -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <p class="font-arabic text-gold-300 text-3xl sm:text-4xl mb-4 drop-shadow">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                </p>
+                <p class="text-gold-200/85 text-xs sm:text-sm uppercase tracking-[0.25em] mb-8">
+                    Bismillahir Rahmanir Rahim
+                </p>
+
+                <p class="font-serif italic text-ivory-200/90 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-8">
+                    With the blessings of Almighty Allah, we joyfully invite you and your family to share in our happiness as we celebrate the wedding ceremony of
+                </p>
+
+                <div class="my-6">
+                    <h2 class="font-script text-5xl sm:text-7xl md:text-8xl text-gold-gradient leading-tight">
+                        Jonaid
+                    </h2>
+                    <div class="flex items-center justify-center gap-4 my-2">
+                        <div class="h-px w-14 sm:w-20 bg-gold-400/60"></div>
+                        <span class="font-script text-3xl sm:text-4xl text-gold-300">&amp;</span>
+                        <div class="h-px w-14 sm:w-20 bg-gold-400/60"></div>
+                    </div>
+                    <h2 class="font-script text-5xl sm:text-7xl md:text-8xl text-gold-gradient leading-tight">
+                        Shusmita
+                    </h2>
+                </div>
+
+                <div class="mt-8 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-5 border border-gold-400/40 bg-emerald-950/50 backdrop-blur-sm rounded-full px-7 py-3 text-sm sm:text-base text-gold-200">
+                    <span class="flex items-center gap-2"><i class="fa-regular fa-calendar text-gold-400"></i> Sunday, 27 December 2026</span>
+                    <span class="hidden sm:inline text-gold-400/50">•</span>
+                    <span class="flex items-center gap-2"><i class="fa-regular fa-clock text-gold-400"></i> 1:30 PM – 3:30 PM</span>
+                </div>
+
+                <!-- Scroll Down Cue -->
+                <div class="mt-14 animate-bounce text-gold-300/70">
+                    <a href="#countdown" aria-label="Scroll to countdown" class="inline-flex flex-col items-center gap-1 text-xs uppercase tracking-widest">
+                        <span>Scroll</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN TIMER SECTION -->
+        <section id="countdown" class="bg-ivory-pattern py-16 sm:py-20 px-5">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <p class="text-gold-600 uppercase tracking-[0.25em] text-xs font-semibold mb-2">Counting The Moments</p>
+                <h3 class="font-serif text-3xl sm:text-4xl text-emerald-900 font-semibold mb-3">Save The Date</h3>
+                <div class="flex items-center justify-center gap-3 w-36 mx-auto mb-10">
+                    <div class="h-px flex-1 bg-gold-400/70"></div>
+                    <i class="fa-solid fa-heart text-gold-500 text-xs"></i>
+                    <div class="h-px flex-1 bg-gold-400/70"></div>
+                </div>
+
+                <!-- Countdown Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="ornament-frame bg-white/90 rounded-2xl p-5 sm:p-6 shadow-md">
+                        <div id="cd-days" class="font-serif text-4xl sm:text-5xl font-bold text-emerald-900">00</div>
+                        <div class="text-gold-600 text-xs uppercase tracking-widest mt-2 font-medium">Days</div>
+                    </div>
+                    <div class="ornament-frame bg-white/90 rounded-2xl p-5 sm:p-6 shadow-md">
+                        <div id="cd-hours" class="font-serif text-4xl sm:text-5xl font-bold text-emerald-900">00</div>
+                        <div class="text-gold-600 text-xs uppercase tracking-widest mt-2 font-medium">Hours</div>
+                    </div>
+                    <div class="ornament-frame bg-white/90 rounded-2xl p-5 sm:p-6 shadow-md">
+                        <div id="cd-minutes" class="font-serif text-4xl sm:text-5xl font-bold text-emerald-900">00</div>
+                        <div class="text-gold-600 text-xs uppercase tracking-widest mt-2 font-medium">Minutes</div>
+                    </div>
+                    <div class="ornament-frame bg-white/90 rounded-2xl p-5 sm:p-6 shadow-md">
+                        <div id="cd-seconds" class="font-serif text-4xl sm:text-5xl font-bold text-emerald-900">00</div>
+                        <div class="text-gold-600 text-xs uppercase tracking-widest mt-2 font-medium">Seconds</div>
+                    </div>
+                </div>
+                <p id="cd-message" class="hidden mt-6 font-serif text-xl text-emerald-800 italic">Alhamdulillah, the blessed day has arrived!</p>
+            </div>
+        </section>
+
+        <!-- COUPLE & FAMILY SECTION -->
+        <section id="couple" class="bg-ivory-100 py-16 sm:py-24 px-5 border-y border-gold-400/20">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="reveal">
+                    <p class="text-gold-600 uppercase tracking-[0.25em] text-xs font-semibold mb-2">Bride &amp; Groom</p>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-emerald-900 font-semibold mb-3">The Happy Couple</h3>
+                    <div class="flex items-center justify-center gap-3 w-36 mx-auto mb-12">
+                        <div class="h-px flex-1 bg-gold-400/70"></div>
+                        <i class="fa-solid fa-diamond text-gold-500 text-[9px]"></i>
+                        <div class="h-px flex-1 bg-gold-400/70"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                    <!-- Groom Card -->
+                    <div class="reveal ornament-frame bg-white rounded-3xl p-8 sm:p-10 shadow-lg flex flex-col items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-emerald-900 text-gold-300 flex items-center justify-center mb-5 shadow-md">
+                            <i class="fa-solid fa-user-tie text-2xl"></i>
+                        </div>
+                        <span class="text-gold-600 uppercase tracking-[0.2em] text-[11px] font-semibold mb-2">The Groom</span>
+                        <h4 class="font-script text-5xl sm:text-6xl text-emerald-900 mb-4">Jonaid</h4>
+                        <div class="w-12 h-px bg-gold-400/70 mb-4"></div>
+                        <p class="text-xs uppercase tracking-widest text-emerald-800/60 mb-1">Son of</p>
+                        <p class="font-serif text-lg sm:text-xl text-emerald-950 font-semibold">Jahirul Islam</p>
+                        <p class="text-gold-500 text-sm my-0.5">&amp;</p>
+                        <p class="font-serif text-lg sm:text-xl text-emerald-950 font-semibold">Shamsun Nahar</p>
+                    </div>
+
+                    <!-- Bride Card -->
+                    <div class="reveal ornament-frame bg-white rounded-3xl p-8 sm:p-10 shadow-lg flex flex-col items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-emerald-900 text-gold-300 flex items-center justify-center mb-5 shadow-md">
+                            <i class="fa-solid fa-heart text-2xl"></i>
+                        </div>
+                        <span class="text-gold-600 uppercase tracking-[0.2em] text-[11px] font-semibold mb-2">The Bride</span>
+                        <h4 class="font-script text-5xl sm:text-6xl text-emerald-900 mb-4">Shusmita</h4>
+                        <div class="w-12 h-px bg-gold-400/70 mb-4"></div>
+                        <p class="text-xs uppercase tracking-widest text-emerald-800/60 mb-1">Daughter of</p>
+                        <p class="font-serif text-lg sm:text-xl text-emerald-950 font-semibold">Humayun Kabir</p>
+                        <p class="text-gold-500 text-sm my-0.5">&amp;</p>
+                        <p class="font-serif text-lg sm:text-xl text-emerald-950 font-semibold">Rahima Akter</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT DETAILS & VENUE SECTION -->
+        <section id="event" class="bg-ivory-pattern py-16 sm:py-24 px-5">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="reveal">
+                    <p class="text-gold-600 uppercase tracking-[0.25em] text-xs font-semibold mb-2">When &amp; Where</p>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-emerald-900 font-semibold mb-3">Wedding Ceremony</h3>
+                    <div class="flex items-center justify-center gap-3 w-36 mx-auto mb-12">
+                        <div class="h-px flex-1 bg-gold-400/70"></div>
+                        <i class="fa-solid fa-location-dot text-gold-500 text-xs"></i>
+                        <div class="h-px flex-1 bg-gold-400/70"></div>
+                    </div>
+                </div>
+
+                <!-- Main Venue Card -->
+                <div class="reveal ornament-frame bg-white rounded-3xl p-8 sm:p-12 shadow-xl text-center">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10">
+                        <!-- Date -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-900/5 border border-gold-400/40 text-emerald-900 flex items-center justify-center mb-4">
+                                <i class="fa-regular fa-calendar-check text-2xl text-gold-600"></i>
+                            </div>
+                            <h4 class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1.5">Date</h4>
+                            <p class="font-serif text-xl text-emerald-950 font-semibold">Sunday</p>
+                            <p class="text-emerald-800 text-base">27th December 2026</p>
+                        </div>
+
+                        <!-- Time -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-900/5 border border-gold-400/40 text-emerald-900 flex items-center justify-center mb-4">
+                                <i class="fa-regular fa-clock text-2xl text-gold-600"></i>
+                            </div>
+                            <h4 class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1.5">Time</h4>
+                            <p class="font-serif text-xl text-emerald-950 font-semibold">1:30 PM – 3:30 PM</p>
+                            <p class="text-emerald-800 text-base">Bangladesh Time (BST)</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent mb-9"></div>
+
+                    <!-- Venue Address -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-900/5 border border-gold-400/40 text-emerald-900 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-map-location-dot text-2xl text-gold-600"></i>
+                        </div>
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold mb-2">Venue</h4>
+                        <p class="font-serif text-2xl sm:text-3xl text-emerald-950 font-semibold mb-2">
+                            Zam Zam Convention Hall
+                        </p>
+                        <p class="text-emerald-800/90 text-sm sm:text-base max-w-md leading-relaxed mb-8">
+                            Mirpur New Market, VTCB Tower (4th floor),<br>
+                            3, Main Road, Mirpur-1, Dhaka 1216
+                        </p>
+
+                        <!-- Google Maps Button -->
+                        <a href="https://maps.app.goo.gl/jyXNs7csLLYicif87" target="_blank" rel="noopener noreferrer" class="btn-gold rounded-full px-8 py-3.5 text-sm font-semibold tracking-wider uppercase inline-flex items-center gap-2.5 active:scale-95">
+                            <i class="fa-solid fa-location-arrow"></i>
+                            <span>View Location on Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DUA / CLOSING SECTION -->
+        <section class="bg-emerald-pattern text-ivory-50 py-20 px-5 text-center relative overflow-hidden">
+            <div class="max-w-2xl mx-auto reveal relative z-10">
+                <i class="fa-solid fa-dove text-gold-300 text-2xl mb-5 opacity-80"></i>
+                
+                <p class="font-arabic text-gold-300 text-2xl sm:text-3xl leading-relaxed mb-4">
+                    بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+                </p>
+                <p class="font-serif italic text-ivory-200/90 text-sm sm:text-base leading-relaxed mb-8">
+                    “May Allah bless you both, shower His blessings upon you, and unite you together in goodness.”
+                </p>
+
+                <div class="flex items-center justify-center gap-3 w-32 mx-auto mb-8">
+                    <div class="h-px flex-1 bg-gold-400/50"></div>
+                    <i class="fa-solid fa-diamond text-gold-400 text-[7px]"></i>
+                    <div class="h-px flex-1 bg-gold-400/50"></div>
+                </div>
+
+                <p class="text-ivory-200/80 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-6">
+                    Your presence and heartfelt prayers will be the greatest gift as we begin this new chapter of our lives together. We look forward to welcoming you.
+                </p>
+
+                <p class="font-script text-4xl sm:text-5xl text-gold-gradient mt-4">
+                    Jonaid &amp; Shusmita
+                </p>
+
+                <p class="text-gold-200/50 text-xs mt-12 tracking-widest uppercase">
+                    27 December 2026 • Dhaka, Bangladesh
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================
+         JAVASCRIPT: COVER TRANSITION, AUDIO, COUNTDOWN, PARTICLES & REVEAL
+         ================================================================ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const cover = document.getElementById('invitation-cover');
+            const openBtn = document.getElementById('openInvitationBtn');
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const musicWave = document.getElementById('musicWave');
+            const musicIconWrap = document.getElementById('musicIconWrap');
+            const musicIcon = document.getElementById('musicIcon');
+
+            let isPlaying = false;
+
+            // Update floating music button UI
+            function updateMusicUI(playing) {
+                isPlaying = playing;
+                if (playing) {
+                    musicWave.classList.remove('paused');
+                    musicIconWrap.classList.remove('spin-paused');
+                    musicIcon.className = 'fa-solid fa-pause text-xs text-gold-300';
+                } else {
+                    musicWave.classList.add('paused');
+                    musicIconWrap.classList.add('spin-paused');
+                    musicIcon.className = 'fa-solid fa-play text-xs text-gold-300 pl-0.5';
+                }
+            }
+
+            // Safely play audio
+            function playMusic() {
+                bgMusic.volume = 0.65;
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        updateMusicUI(true);
+                    }).catch((err) => {
+                        console.warn('Autoplay prevented or audio failed to load:', err);
+                        updateMusicUI(false);
+                    });
+                }
+            }
+
+            // Open Invitation Button Click
+            openBtn.addEventListener('click', () => {
+                // Fade out cover screen
+                cover.classList.add('cover-hidden');
+                body.classList.remove('cover-active');
+
+                // Show floating music toggle button
+                musicToggleBtn.classList.remove('opacity-0', 'pointer-events-none');
+
+                // Start playing MP3 background music
+                playMusic();
+
+                // Trigger initial scroll reveals
+                setTimeout(revealOnScroll, 350);
+            });
+
+            // Floating Music Toggle Button
+            musicToggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    updateMusicUI(false);
+                } else {
+                    playMusic();
+                }
+            });
+
+            // Generate Floating Golden Particles on Cover Page
+            const particlesContainer = document.getElementById('cover-particles');
+            const particleCount = 22;
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                const size = Math.random() * 6 + 3;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDuration = `${Math.random() * 8 + 7}s`;
+                p.style.animationDelay = `${Math.random() * 6}s`;
+                particlesContainer.appendChild(p);
+            }
+
+            // Live Countdown Timer to Sunday, 27 December 2026 at 1:30 PM BST (+06:00)
+            const weddingDate = new Date('2026-12-27T13:30:00+06:00').getTime();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            const msgEl = document.getElementById('cd-message');
+
+            function pad(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    msgEl.classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = pad(days);
+                hoursEl.textContent = pad(hours);
+                minutesEl.textContent = pad(minutes);
+                secondsEl.textContent = pad(seconds);
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // Scroll Reveal Animation using IntersectionObserver
+            const reveals = document.querySelectorAll('.reveal');
+            function revealOnScroll() {
+                const windowHeight = window.innerHeight;
+                reveals.forEach((el) => {
+                    const top = el.getBoundingClientRect().top;
+                    if (top < windowHeight - 60) {
+                        el.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', revealOnScroll, { passive: true });
+        });
+    </script>
+</body>
+</html>
